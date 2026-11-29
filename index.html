@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1f3a">
+  <meta name="description" content="Portal evaluasi Seminar Edukasi Keamanan Siber dan Anti-Phishing.">
+  <title>Portal Evaluasi Seminar Anti-Phishing</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased">
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="#" id="brand-home" aria-label="Kembali ke beranda">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 3 19 6v5.3c0 4.2-2.8 7.8-7 9.7-4.2-1.9-7-5.5-7-9.7V6l7-3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-name">Ruang Aman Digital</span>
+          <span class="brand-caption">Seminar edukasi keamanan siber</span>
+        </span>
+      </a>
+      <span class="header-badge"><span class="status-dot"></span> Portal evaluasi</span>
+    </header>
+
+    <main>
+      <section id="home-page" class="page-section">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> BELAJAR • KENALI • LINDUNGI</p>
+            <h1>Portal Evaluasi<br><span>Seminar Anti-Phishing</span></h1>
+            <p class="hero-description">Uji pemahamanmu dalam mengenali pesan dan tautan mencurigakan. Pilih sesi evaluasi yang sesuai dengan kegiatan seminar.</p>
+            <div class="hero-note">
+              <span class="note-icon" aria-hidden="true">i</span>
+              <p>Gunakan identitas peserta yang sama untuk Pretest dan Posttest.</p>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-orbit orbit-one"></div>
+            <div class="art-orbit orbit-two"></div>
+            <div class="art-shield">
+              <svg viewBox="0 0 120 140" fill="none">
+                <path d="M60 7 105 25v35c0 31-18 55-45 70C33 115 15 91 15 60V25L60 7Z" fill="url(#shield-fill)" stroke="white" stroke-opacity=".85" stroke-width="3"/>
+                <path d="M43 69 55 81l25-28" stroke="white" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                <defs><linearGradient id="shield-fill" x1="20" y1="8" x2="105" y2="122" gradientUnits="userSpaceOnUse"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#059669"/></linearGradient></defs>
+              </svg>
+            </div>
+            <span class="art-spark spark-a">✦</span>
+            <span class="art-spark spark-b">✧</span>
+            <span class="art-pill pill-top">10 soal pilihan ganda</span>
+            <span class="art-pill pill-bottom">Waktu 10 menit</span>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">MULAI EVALUASI</p>
+            <h2>Pilih sesi tes</h2>
+          </div>
+          <p class="section-side-note">Selesaikan dengan tenang, satu soal pada satu waktu.</p>
+        </div>
+        <div class="mode-grid">
+          <article class="mode-card pretest-card">
+            <div class="mode-card-top">
+              <span class="mode-icon pretest-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M7 3.75h7l4 4v12.5H7a2 2 0 0 1-2-2v-12.5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 4v4h4M8.5 12h7M8.5 15.5h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </span>
+              <span class="mode-label">SEBELUM MATERI</span>
+            </div>
+            <h3>Pretest</h3>
+            <p>Ukur pemahaman awalmu sebelum mengikuti materi seminar.</p>
+            <ul class="mode-details">
+              <li><span>✓</span> 10 soal • 10 menit</li>
+              <li><span>✓</span> Hasil tidak menampilkan skor</li>
+            </ul>
+            <button type="button" class="button button-primary mode-button" data-mode="pretest">
+              Mulai Pretest <span aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          <article class="mode-card posttest-card">
+            <div class="mode-card-top">
+              <span class="mode-icon posttest-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5 14.6 9l5.9.9-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.2 5.9-.9L12 3.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="mode-label">SETELAH MATERI</span>
+            </div>
+            <h3>Posttest</h3>
+            <p>Evaluasi pemahaman setelah materi selesai. Urutan soal dan pilihan diacak.</p>
+            <ul class="mode-details">
+              <li><span>✓</span> 10 soal • 10 menit</li>
+              <li><span>✓</span> Skor dan e-sertifikat tersedia</li>
+            </ul>
+            <button type="button" class="button button-dark mode-button" data-mode="posttest">
+              Mulai Posttest <span aria-hidden="true">→</span>
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <section id="identity-page" class="page-section hidden" aria-labelledby="identity-title">
+        <div class="compact-heading">
+          <button type="button" class="back-link" id="identity-back"><span aria-hidden="true">←</span> Beranda</button>
+          <p class="eyebrow" id="selected-mode-label">SESI EVALUASI</p>
+          <h1 id="identity-title">Identitas peserta</h1>
+          <p class="muted-intro">Isi data dengan benar sebelum memulai tes.</p>
+        </div>
+        <div class="identity-layout">
+          <form id="identity-form" class="panel identity-form" novalidate>
+            <div class="form-grid">
+              <label class="field field-full" for="participant-name">
+                <span>Nama lengkap <span class="required-mark">*</span></span>
+                <input id="participant-name" name="nama_lengkap" type="text" autocomplete="name" maxlength="100" placeholder="Contoh: Nabila Putri" required>
+              </label>
+              <label class="field" for="participant-class">
+                <span>Kelas <span class="required-mark">*</span></span>
+                <input id="participant-class" name="kelas" type="text" maxlength="40" placeholder="Contoh: X-Perkantoran" required>
+              </label>
+              <label class="field" for="participant-code">
+                <span>Kode peserta <span class="required-mark">*</span></span>
+                <input id="participant-code" name="kode_peserta" type="text" maxlength="40" placeholder="Nomor absen, contoh: 1" required>
+              </label>
+              <label class="field field-full" for="activity-date">
+                <span>Tanggal kegiatan</span>
+                <input id="activity-date" name="tanggal" type="text" readonly aria-readonly="true">
+              </label>
+            </div>
+            <div id="identity-error" class="form-error hidden" role="alert"></div>
+            <button type="submit" class="button button-primary form-submit">Lanjut ke Petunjuk <span aria-hidden="true">→</span></button>
+          </form>
+
+          <aside class="panel instructions-panel">
+            <div class="instructions-icon" aria-hidden="true">✦</div>
+            <p class="eyebrow">SEBELUM MEMULAI</p>
+            <h2>Petunjuk pengerjaan</h2>
+            <p class="instruction-quote">“Pilih satu jawaban yang paling tepat. Waktu pengerjaan 10 menit. Soal pretest dan posttest sama dengan urutan berbeda.”</p>
+            <div class="instruction-divider"></div>
+            <ul class="instruction-list">
+              <li><span>01</span> Pastikan nama, kelas, dan kode peserta sudah benar.</li>
+              <li><span>02</span> Jawaban dapat diubah sebelum dikumpulkan.</li>
+              <li><span>03</span> Tes otomatis dikumpulkan saat waktu habis.</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <section id="exam-page" class="page-section hidden" aria-labelledby="exam-title">
+        <div class="exam-topbar">
+          <div>
+            <p class="eyebrow" id="exam-mode-label">PRETEST</p>
+            <h1 id="exam-title">Evaluasi pemahaman</h1>
+          </div>
+          <div class="timer-card" id="timer-card" role="timer" aria-live="polite">
+            <span class="timer-icon" aria-hidden="true">◷</span>
+            <span><small>SISA WAKTU</small><strong id="timer-display">10:00</strong></span>
+          </div>
+        </div>
+        <div class="exam-progress-wrap">
+          <div class="exam-progress-copy"><span id="progress-label">0 dari 10 soal dijawab</span><span id="progress-percent">0%</span></div>
+          <div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div>
+        </div>
+        <div class="exam-layout">
+          <aside class="panel question-nav-panel">
+            <p class="eyebrow">NAVIGASI SOAL</p>
+            <p class="nav-hint">Pilih nomor untuk berpindah.</p>
+            <div id="question-navigation" class="question-navigation" aria-label="Navigasi nomor soal"></div>
+            <div class="nav-legend"><span class="legend-dot answered-dot"></span> Sudah dijawab <span class="legend-dot current-dot"></span> Sedang dibuka</div>
+          </aside>
+          <article class="panel question-panel">
+            <div class="question-meta"><span id="question-number">SOAL 1 DARI 10</span><span class="question-type">PILIHAN GANDA</span></div>
+            <h2 id="question-text"></h2>
+            <div id="answer-options" class="answer-options" role="radiogroup" aria-labelledby="question-text"></div>
+            <div class="question-controls">
+              <button type="button" class="button button-quiet" id="previous-question">← Sebelumnya</button>
+              <button type="button" class="button button-outline" id="next-question">Berikutnya →</button>
+            </div>
+          </article>
+        </div>
+        <div class="submit-row">
+          <p>Periksa kembali jawabanmu sebelum dikumpulkan.</p>
+          <button type="button" class="button button-dark submit-exam-button" id="submit-exam">Kumpulkan Jawaban <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+
+      <section id="result-page" class="page-section hidden" aria-labelledby="result-title">
+        <div class="result-card panel">
+          <div class="result-symbol" id="result-symbol" aria-hidden="true">✓</div>
+          <p class="eyebrow" id="result-eyebrow">EVALUASI SELESAI</p>
+          <h1 id="result-title">Terima kasih telah berpartisipasi!</h1>
+          <p id="result-message" class="result-message"></p>
+          <div id="posttest-score" class="score-box hidden">
+            <span class="score-caption">SKOR AKHIR</span>
+            <div><strong id="score-value">0</strong><span class="score-out-of">/ 100</span></div>
+            <p><strong id="correct-count">0</strong> dari 10 jawaban benar</p>
+          </div>
+          <div class="delivery-status" id="delivery-status" role="status" aria-live="polite"></div>
+          <div id="retry-area" class="retry-area hidden">
+            <button type="button" class="button button-outline" id="retry-send">Coba Kirim Ulang Data</button>
+            <p id="retry-note"></p>
+          </div>
+          <div id="certificate-area" class="certificate-area hidden">
+            <p>Sertifikat keikutsertaanmu siap diunduh.</p>
+            <button type="button" class="button button-primary" id="download-certificate"><span aria-hidden="true">↓</span> Unduh E-Sertifikat (PNG)</button>
+          </div>
+          <button type="button" class="button button-dark result-home-button" id="result-home">Kembali ke Beranda</button>
+        </div>
+        <canvas id="certificate-canvas" width="1600" height="1131" class="hidden" aria-hidden="true"></canvas>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>© <span id="footer-year"></span> Portal Evaluasi Seminar Anti-Phishing</span>
+      <span>Berpikir cermat, tetap aman di dunia digital.</span>
+    </footer>
+  </div>
+
+  <div id="pin-dialog" class="dialog-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pin-title">
+    <div class="dialog-card">
+      <button type="button" class="dialog-close" id="pin-close" aria-label="Tutup">×</button>
+      <span class="dialog-lock" aria-hidden="true">⌑</span>
+      <p class="eyebrow">AKSES SESI</p>
+      <h2 id="pin-title">Masukkan PIN Posttest</h2>
+      <p>PIN diberikan oleh panitia setelah materi seminar selesai.</p>
+      <label class="field pin-field" for="session-pin"><span>PIN sesi 4 digit</span><input id="session-pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="one-time-code" placeholder="••••"></label>
+      <div id="pin-error" class="form-error hidden" role="alert"></div>
+      <button type="button" class="button button-dark pin-submit" id="pin-submit">Lanjutkan</button>
+    </div>
+  </div>
+
+  <div id="confirm-dialog" class="dialog-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="dialog-card confirm-card">
+      <span class="dialog-lock confirm-icon" aria-hidden="true">?</span>
+      <p class="eyebrow">KONFIRMASI</p>
+      <h2 id="confirm-title">Kumpulkan jawaban?</h2>
+      <p id="confirm-message">Jawaban tidak dapat diubah setelah dikumpulkan.</p>
+      <div class="confirm-actions">
+        <button type="button" class="button button-quiet" id="confirm-cancel">Periksa lagi</button>
+        <button type="button" class="button button-dark" id="confirm-submit">Ya, kumpulkan</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/questions.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
