@@ -138,7 +138,7 @@ function startExam(participant) {
 
   document.getElementById("exam-mode-label").textContent = state.mode === "pretest" ? "PRETEST" : "POSTTEST";
   elements.submitExam.disabled = false;
-  elements.submitExam.innerHTML = 'Kumpulkan Jawaban <span aria-hidden="true">→</span>';
+  elements.submitExam.innerHTML = 'Kumpulkan Jawaban <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   renderQuestionNavigation();
   renderQuestion();
   updateProgress();
