@@ -4,6 +4,8 @@ const SESSION_PIN = "2026";
 const EXAM_DURATION_SECONDS = 10 * 60;
 const PENDING_RESULT_KEY = "antiPhishingPendingResult";
 const ACTIVITY_DATE = "2026-12-17";
+const CERTIFICATE_NAME_MAX_WIDTH = 554;
+const CERTIFICATE_NAME_MAX_FONT_SIZE = 120;
 const LETTERS = ["A", "B", "C", "D"];
 
 const state = {
@@ -125,7 +127,7 @@ function startExam(participant) {
   state.currentQuestion = 0;
   state.secondsRemaining = EXAM_DURATION_SECONDS;
   state.submitting = false;
-  const baseQuestions = window.PHISHING_QUESTIONS.map((question) => ({
+  const baseQuestions = window.PHISHING_QUESTIONS[state.mode].map((question) => ({
     ...question,
     options: question.options.map((option) => ({ ...option }))
   }));
@@ -359,97 +361,36 @@ function resetToHome() {
   showPage("home");
 }
 
-function drawCertificate() {
+async function drawCertificate() {
   const canvas = elements.certificateCanvas;
   const context = canvas.getContext("2d");
   if (!context) throw new Error("Canvas tidak tersedia pada browser ini.");
   const width = canvas.width;
   const height = canvas.height;
+  const template = new Image();
+  template.src = "assets/certificate-template.jpeg";
+  await template.decode();
+  await document.fonts.load(`${CERTIFICATE_NAME_MAX_FONT_SIZE}px "Great Vibes"`);
 
-  context.fillStyle = "#f7f6f0";
-  context.fillRect(0, 0, width, height);
-  context.fillStyle = "#ffffff";
-  context.fillRect(38, 38, width - 76, height - 76);
-
-  context.fillStyle = "#0b5875";
-  context.fillRect(38, 38, width - 76, 250);
-  context.fillStyle = "#c6a93c";
-  context.fillRect(38, 38, 12, 250);
-
-  context.strokeStyle = "#d4bd68";
-  context.lineWidth = 2;
-  context.strokeRect(70, 70, width - 140, height - 140);
-  context.strokeStyle = "#e7e0c3";
-  context.lineWidth = 1;
-  context.strokeRect(82, 82, width - 164, height - 164);
-
-  context.textAlign = "center";
-  context.fillStyle = "#eadb9d";
-  context.font = "700 20px 'DM Sans', sans-serif";
-  context.fillText("RUANG AMAN DIGITAL  •  SEMINAR EDUKASI", width / 2, 125);
-  context.fillStyle = "#ffffff";
-  context.font = "800 58px 'Manrope', sans-serif";
-  context.fillText("SERTIFIKAT", width / 2, 205);
-  context.fillStyle = "#d9e8ed";
-  context.font = "500 18px 'DM Sans', sans-serif";
-  context.fillText("PENGHARGAAN KEIKUTSERTAAN", width / 2, 244);
-
-  context.fillStyle = "#708398";
-  context.font = "500 22px 'DM Sans', sans-serif";
-  context.fillText("Diberikan dengan bangga kepada", width / 2, 375);
-  context.fillStyle = "#0b5875";
-  context.font = "800 48px 'Manrope', sans-serif";
+  context.drawImage(template, 0, 0, width, height);
   const name = state.participant.name.trim();
-  const nameFontSize = name.length > 32 ? 37 : name.length > 23 ? 42 : 48;
-  context.font = `800 ${nameFontSize}px 'Manrope', sans-serif`;
-  context.fillText(name, width / 2, 456, 1300);
-  context.fillStyle = "#c6a93c";
-  context.fillRect(width / 2 - 95, 480, 190, 3);
-
-  context.fillStyle = "#64748b";
-  context.font = "500 22px 'DM Sans', sans-serif";
-  context.fillText(`Kelas ${state.participant.className}`, width / 2, 534);
-  context.fillStyle = "#315265";
-  context.font = "500 22px 'DM Sans', sans-serif";
-  context.fillText("Telah mengikuti seminar edukasi pengenalan dan mitigasi phishing", width / 2, 625);
-  context.fillText("bagi siswa kelas X jurusan perkantoran di", width / 2, 660);
-  context.fillText("SMK BHAKTI INSANI KOTA BOGOR", width / 2, 695);
-
-  context.fillStyle = "#687983";
-  context.font = "500 19px 'DM Sans', sans-serif";
-  const activityDate = new Date(`${state.participant.activityDate}T12:00:00`);
-  context.fillText(`Diselenggarakan pada ${formatLocalDate(activityDate)}`, width / 2, 757);
-
-  context.strokeStyle = "#c8b87c";
-  context.lineWidth = 2;
-  context.beginPath();
-  context.moveTo(width / 2 - 155, 886);
-  context.lineTo(width / 2 + 155, 886);
-  context.stroke();
-  context.fillStyle = "#0b5875";
-  context.font = "700 14px 'DM Sans', sans-serif";
-  context.fillText("Mahasiswa Universitas Binaniaga Indonesia", width / 2, 921);
-  context.fillStyle = "#76838a";
-  context.font = "500 15px 'DM Sans', sans-serif";
-  context.fillText("Seminar Edukasi Keamanan Siber", width / 2, 950);
-
-  context.textAlign = "left";
-  context.fillStyle = "#c6a93c";
-  context.beginPath();
-  context.arc(146, 965, 12, 0, Math.PI * 2);
-  context.fill();
-  context.fillStyle = "#0b5875";
-  context.font = "800 17px 'Manrope', sans-serif";
-  context.fillText("Ruang Aman Digital", 168, 971);
-  context.textAlign = "right";
-  context.fillStyle = "#8190a0";
-  context.font = "500 14px 'DM Sans', sans-serif";
-  context.fillText(`Kode peserta: ${state.participant.code}`, width - 145, 971);
+  context.textAlign = "center";
+  context.textBaseline = "alphabetic";
+  context.fillStyle = "#093c7e";
+  context.font = `${CERTIFICATE_NAME_MAX_FONT_SIZE}px "Great Vibes"`;
+  const fontSize = Math.min(
+    CERTIFICATE_NAME_MAX_FONT_SIZE,
+    (CERTIFICATE_NAME_MAX_FONT_SIZE * CERTIFICATE_NAME_MAX_WIDTH) / context.measureText(name).width
+  );
+  context.font = `${fontSize}px "Great Vibes"`;
+  context.fillText(name, width / 2 + 1, 390, CERTIFICATE_NAME_MAX_WIDTH);
 }
 
-function downloadCertificate() {
+async function downloadCertificate() {
+  const button = document.getElementById("download-certificate");
+  button.disabled = true;
   try {
-    drawCertificate();
+    await drawCertificate();
     const link = document.createElement("a");
     const safeName = state.participant.name.trim().replace(/[^\p{L}\p{N}-]+/gu, "-").replace(/^-|-$/g, "");
     link.download = `Sertifikat-Anti-Phishing-${safeName || "Peserta"}.png`;
@@ -459,6 +400,8 @@ function downloadCertificate() {
     console.error("Sertifikat tidak dapat dibuat.", error);
     elements.deliveryStatus.className = "delivery-status is-error";
     elements.deliveryStatus.textContent = "Sertifikat tidak dapat dibuat. Coba gunakan browser terbaru dan ulangi.";
+  } finally {
+    button.disabled = false;
   }
 }
 
