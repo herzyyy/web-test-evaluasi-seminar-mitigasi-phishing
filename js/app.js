@@ -52,6 +52,7 @@ const elements = {
   previousQuestion: document.getElementById("previous-question"),
   nextQuestion: document.getElementById("next-question"),
   submitExam: document.getElementById("submit-exam"),
+  submitGuidance: document.getElementById("submit-guidance"),
   deliveryStatus: document.getElementById("delivery-status"),
   retryArea: document.getElementById("retry-area"),
   retryNote: document.getElementById("retry-note"),
@@ -141,6 +142,8 @@ function startExam(participant) {
   document.getElementById("exam-mode-label").textContent = state.mode === "pretest" ? "PRETEST" : "POSTTEST";
   elements.submitExam.disabled = false;
   elements.submitExam.innerHTML = 'Kumpulkan Jawaban <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  elements.submitGuidance.textContent = "Periksa kembali jawabanmu sebelum dikumpulkan.";
+  elements.submitGuidance.classList.remove("form-error");
   renderQuestionNavigation();
   renderQuestion();
   updateProgress();
@@ -218,7 +221,34 @@ function updateProgress() {
   elements.progressLabel.textContent = `${answeredCount} dari ${state.questions.length} soal dijawab`;
   elements.progressPercent.textContent = `${percentage}%`;
   elements.progressBar.style.width = `${percentage}%`;
+  if (elements.submitGuidance.classList.contains("form-error")) {
+    const unansweredCount = getUnansweredQuestions().length;
+    if (unansweredCount === 0) {
+      elements.submitGuidance.textContent = "Periksa kembali jawabanmu sebelum dikumpulkan.";
+      elements.submitGuidance.classList.remove("form-error");
+    } else {
+      elements.submitGuidance.textContent = `Masih ada ${unansweredCount} soal yang belum dijawab. Lengkapi semua soal sebelum mengumpulkan.`;
+    }
+  }
   updateNavigationState();
+}
+
+function getUnansweredQuestions() {
+  return state.questions.filter((question) => !state.answers[question.id]);
+}
+
+function showUnansweredNotice() {
+  const unanswered = getUnansweredQuestions();
+  if (unanswered.length === 0) {
+    elements.submitGuidance.textContent = "Periksa kembali jawabanmu sebelum dikumpulkan.";
+    elements.submitGuidance.classList.remove("form-error");
+    return;
+  }
+
+  elements.submitGuidance.textContent = `Masih ada ${unanswered.length} soal yang belum dijawab. Lengkapi semua soal sebelum mengumpulkan.`;
+  elements.submitGuidance.classList.add("form-error");
+  state.currentQuestion = state.questions.indexOf(unanswered[0]);
+  renderQuestion();
 }
 
 function updateTimer() {
@@ -263,6 +293,11 @@ function showLoadingState() {
 
 async function submitExam(isTimedOut = false) {
   if (state.submitting || !state.participant) return;
+  if (!isTimedOut && getUnansweredQuestions().length > 0) {
+    hideDialog(elements.confirmDialog);
+    showUnansweredNotice();
+    return;
+  }
   state.submitting = true;
   window.clearInterval(state.timerId);
   showLoadingState();
@@ -335,10 +370,13 @@ function showResult(payload, isTimedOut) {
 
 function openSubmitConfirmation() {
   if (state.submitting) return;
-  const unanswered = state.questions.length - Object.keys(state.answers).length;
-  elements.confirmMessage.textContent = unanswered > 0
-    ? `Masih ada ${unanswered} soal yang belum dijawab. Yakin ingin mengumpulkan sekarang? Jawaban tidak dapat diubah setelah dikumpulkan.`
-    : "Semua soal sudah dijawab. Jawaban tidak dapat diubah setelah dikumpulkan.";
+  if (getUnansweredQuestions().length > 0) {
+    showUnansweredNotice();
+    return;
+  }
+  elements.submitGuidance.textContent = "Periksa kembali jawabanmu sebelum dikumpulkan.";
+  elements.submitGuidance.classList.remove("form-error");
+  elements.confirmMessage.textContent = "Semua soal sudah dijawab. Jawaban tidak dapat diubah setelah dikumpulkan.";
   showDialog(elements.confirmDialog);
 }
 
